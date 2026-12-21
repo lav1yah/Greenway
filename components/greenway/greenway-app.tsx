@@ -109,6 +109,7 @@ function Planner() {
         ) : step === "plan" ? (
           <PlanStep
             city={city}
+            cityId={cityId}
             fromId={from.id}
             toId={to.id}
             km={km}
