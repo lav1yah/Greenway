@@ -69,6 +69,9 @@ export function PlanStep(p: Props) {
 
       <div className="flex flex-col gap-5 rounded-2xl border bg-card p-5 md:p-6">
         <Field id="city" label="City" value={p.city.id} onChange={p.onCity}>
+          <option value="" disabled>
+            Select a city
+          </option>
           {CITIES.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
