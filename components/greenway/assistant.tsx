@@ -197,7 +197,7 @@ export function Assistant({ ctx }: AssistantProps) {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Ask Fern, your commute assistant"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#122019] px-4 py-2.5 text-sm font-medium text-[#f7f9f6] shadow-lg shadow-[#122019]/20 ring-4 ring-[#1f7a52]/10 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1a2e24] active:translate-y-0"
+        className="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#122019] px-4 py-2.5 text-sm font-medium text-[#f7f9f6] shadow-lg shadow-[#122019]/20 ring-4 ring-[#1f7a52]/10 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1a2e24] active:translate-y-0"
       >
         <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-[#1f7a52]/25 text-[#d9f0e4]">
           <Leaf className="h-3.5 w-3.5" strokeWidth={2} />
