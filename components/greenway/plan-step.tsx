@@ -28,7 +28,13 @@ type Props = {
   onSubmit: () => void
 }
 
-function Field({ id, label, value, onChange, children }: {
+function Field({
+  id,
+  label,
+  value,
+  onChange,
+  children,
+}: {
   id: string
   label: string
   value: string
@@ -49,14 +55,21 @@ function Field({ id, label, value, onChange, children }: {
         >
           {children}
         </select>
-        <ChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <ChevronDown
+          aria-hidden
+          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+        />
       </div>
     </div>
   )
 }
 
 export function PlanStep(p: Props) {
-  const sameStop = p.fromId === p.toId
+  const noCity = !p.cityId
+  const noStops = noCity || !p.fromId || !p.toId
+  const sameStop = !noStops && p.fromId === p.toId
+  const blocked = noStops || sameStop
+
   return (
     <section aria-labelledby="plan-title" className="gw-rise flex flex-col gap-8">
       <div className="flex flex-col items-center gap-2 text-center">
@@ -69,7 +82,7 @@ export function PlanStep(p: Props) {
       </div>
 
       <div className="flex flex-col gap-5 rounded-2xl border bg-card p-5 md:p-6">
-       <Field id="city" label="City" value={p.cityId} onChange={p.onCity}>
+        <Field id="city" label="City" value={p.cityId} onChange={p.onCity}>
           <option value="" disabled>
             Select a city
           </option>
@@ -81,8 +94,8 @@ export function PlanStep(p: Props) {
         </Field>
 
         <div className="relative flex flex-col gap-4">
-          <Field id="from" label="From" value={p.cityId ? p.fromId : ""} onChange={p.onFrom}>
-            {!p.cityId ? (
+          <Field id="from" label="From" value={noCity ? "" : p.fromId} onChange={p.onFrom}>
+            {noCity ? (
               <option value="" disabled>
                 Select a city first
               </option>
@@ -94,17 +107,19 @@ export function PlanStep(p: Props) {
               ))
             )}
           </Field>
+
           <button
             type="button"
             onClick={p.onSwap}
-            disabled={!p.cityId}
+            disabled={noStops}
             aria-label="Swap from and to"
             className="absolute right-12 top-1/2 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border bg-card text-primary transition hover:rotate-180 hover:bg-secondary disabled:opacity-40"
           >
             <ArrowDownUp className="size-4" aria-hidden />
           </button>
-          <Field id="to" label="To" value={p.cityId ? p.toId : ""} onChange={p.onTo}>
-            {!p.cityId ? (
+
+          <Field id="to" label="To" value={noCity ? "" : p.toId} onChange={p.onTo}>
+            {noCity ? (
               <option value="" disabled>
                 Select a city first
               </option>
@@ -120,7 +135,7 @@ export function PlanStep(p: Props) {
 
         <div className="flex items-center justify-between gap-3 border-t pt-4 text-sm">
           <span className="text-muted-foreground">Estimated route</span>
-          <span className="font-semibold tabular-nums">{sameStop ? "—" : `${p.km} km`}</span>
+          <span className="font-semibold tabular-nums">{blocked ? "—" : `${p.km} km`}</span>
         </div>
 
         <div
@@ -184,11 +199,11 @@ export function PlanStep(p: Props) {
       <button
         type="button"
         onClick={p.onSubmit}
-        disabled={sameStop}
+        disabled={blocked}
         className="group flex h-14 items-center justify-center gap-2 rounded-xl bg-primary text-base font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {sameStop ? "Pick two different places" : "Compare Routes"}
-        {!sameStop && <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden />}
+        {noCity ? "Select a city first" : sameStop ? "Pick two different places" : "Compare Routes"}
+        {!blocked && <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden />}
       </button>
     </section>
   )
