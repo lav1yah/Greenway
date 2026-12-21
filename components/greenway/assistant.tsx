@@ -112,7 +112,7 @@ export function Assistant({ ctx }: AssistantProps) {
         <div
           role="dialog"
           aria-label="Ask Fern"
-          className="fixed bottom-20 right-5 z-40 flex h-[430px] w-[min(360px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[#dce3dc] bg-[#f7f9f6] shadow-2xl shadow-[#122019]/15"
+          className="fixed bottom-20 left-5 z-40 flex h-[430px] w-[min(360px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[#dce3dc] bg-[#f7f9f6] shadow-2xl shadow-[#122019]/15"
         >
           <div className="flex items-center justify-between border-b border-[#dce3dc] bg-[#122019] px-4 py-3 text-[#f7f9f6]">
             <div className="flex items-center gap-2.5">
