@@ -36,9 +36,9 @@ export function GreenwayApp() {
 function Planner() {
   const [tab, setTab] = useState<Tab>("planner")
   const [step, setStep] = useState<"plan" | "results">("plan")
-  const [cityId, setCityId] = useState("bengaluru")
-  const [fromId, setFromId] = useState("indiranagar")
-  const [toId, setToId] = useState("e-city")
+  const [cityId, setCityId] = useState("")
+  const [fromId, setFromId] = useState("")
+  const [toId, setToId] = useState("")
   const [priorities, setPriorities] = useState<Priority[]>(["greenest"])
   const [detectedRush] = useState(() => isRushHourNow())
   const [rushOverride, setRushOverride] = useState<boolean | null>(null)
