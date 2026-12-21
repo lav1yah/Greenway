@@ -81,27 +81,40 @@ export function PlanStep(p: Props) {
         </Field>
 
         <div className="relative flex flex-col gap-4">
-          <Field id="from" label="From" value={p.fromId} onChange={p.onFrom}>
-            {p.city.localities.map((l) => (
-              <option key={l.id} value={l.id}>
-                {l.name}
+          <Field id="from" label="From" value={p.cityId ? p.fromId : ""} onChange={p.onFrom}>
+            {!p.cityId ? (
+              <option value="" disabled>
+                Select a city first
               </option>
-            ))}
+            ) : (
+              p.city.localities.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.name}
+                </option>
+              ))
+            )}
           </Field>
           <button
             type="button"
             onClick={p.onSwap}
+            disabled={!p.cityId}
             aria-label="Swap from and to"
-            className="absolute right-12 top-1/2 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border bg-card text-primary transition hover:rotate-180 hover:bg-secondary"
+            className="absolute right-12 top-1/2 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border bg-card text-primary transition hover:rotate-180 hover:bg-secondary disabled:opacity-40"
           >
             <ArrowDownUp className="size-4" aria-hidden />
           </button>
-          <Field id="to" label="To" value={p.toId} onChange={p.onTo}>
-            {p.city.localities.map((l) => (
-              <option key={l.id} value={l.id}>
-                {l.name}
+          <Field id="to" label="To" value={p.cityId ? p.toId : ""} onChange={p.onTo}>
+            {!p.cityId ? (
+              <option value="" disabled>
+                Select a city first
               </option>
-            ))}
+            ) : (
+              p.city.localities.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.name}
+                </option>
+              ))
+            )}
           </Field>
         </div>
 
